@@ -65,3 +65,15 @@ VALIDATE $? "Reloading the server"
 systemctl enable catalogue 
 systemctl start catalogue &>>$LOGS_FILE
 VALIDATE $?  "Enabling and starting the server"
+
+cp $SCRIPT_DIR/mongo.repo /etc/yum.repos.d/mongo.repo
+dnf install mongodb-mongosh -y &>>$LOGS_FILE
+
+INDEX=$(mongosh --host 172.31.35.40 --quiet  --eval 'db.getMongo().getDBNames().indexOf("catalogue")')
+
+if [ $INDEX -le 0 ]; then
+    mongosh --host 172.31.35.40 </app/db/master-data.js &>>$LOGS_FILE
+    VALIDATE $? "Loading products"
+else
+    echo -e "$(date "+%Y-%m-%d %H:%M:%S") | Products already loaded ... $Y SKIPPING $N"
+fi
