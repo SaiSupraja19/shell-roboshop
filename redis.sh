@@ -24,9 +24,9 @@ VALIDATE() {
 
 CHECK_ROOT
 
-dnf module disable redis -y
-dnf module enable redis:7 -y
-VALIDATE $? "Enabling Redis 7 version"
+# dnf module disable redis -y
+# dnf module enable redis:7 -y
+# VALIDATE $? "Enabling Redis 7 version"
 
 dnf install redis -y 
 VALIDATE $? "Installing Redis"
