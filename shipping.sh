@@ -52,8 +52,8 @@ VALIDATE $? "Installing dependency pakages"
 cp $SOURCE_DIR/shipping.service /etc/systemd/system/shipping.service &>>$LOGS_FILE
 VALIDATE $? "Updating config file"
 
-systemctl daemon-reload &>>$LOGS_FILE
-VALIDATE $?? "Reloading the system"
+# systemctl daemon-reload &>>$LOGS_FILE
+# VALIDATE $?? "Reloading the system"
 
 dnf install mysql -y  &>>$LOGS_FILE
 VALIDATE $? "Installing MySQL"
