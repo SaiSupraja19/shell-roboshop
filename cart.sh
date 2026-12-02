@@ -62,6 +62,6 @@ VALIDATE $? "Copying service file"
 systemctl daemon-reload &>>$LOGS_FILE
 VALIDATE $? "Reloading the server"
 
-systemctl enable catalogue 
-systemctl start catalogue &>>$LOGS_FILE
+systemctl enable cart 
+systemctl start cart &>>$LOGS_FILE
 VALIDATE $?  "Enabling and starting the server"
