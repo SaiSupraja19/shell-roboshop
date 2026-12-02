@@ -41,6 +41,7 @@ curl -L -o /tmp/user.zip https://roboshop-artifacts.s3.amazonaws.com/user-v3.zip
 VALIDATE $? "Downloading the file"
 
 cd /app 
+rm -rf /app/*
 unzip /tmp/user.zip &>>$LOGS_FILE
 VALIDATE $? "Unzipping the file to original drectory"
 
