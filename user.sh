@@ -28,11 +28,11 @@ dnf install nodejs -y &>>$LOGS_FILE
 VALIDATE $? "Installing Nodejs"
 
 id roboshop &>>$LOGS_FILE
-if [ $? -ne 0 ]; then
-    useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>>$LOGS_FILE
-else    
-    "User already exists...SKIPPNG"
-fi
+    if [ $? -ne 0 ]; then
+        useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>>$LOGS_FILE
+    else    
+        echo "User already exists...SKIPPNG"
+    fi
 
 mkdir -p /app &>>$LOGS_FILE
 VALIDATE $? "Creating app directory"
