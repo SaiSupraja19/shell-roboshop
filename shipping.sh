@@ -46,7 +46,7 @@ unzip /tmp/shipping.zip &>>$LOGS_FILE
 VALIDATE $? "Unzipping the file to original directory"
 
 mvn clean package &>>$LOGS_FILE
-mv target/shipping-1.0.jar shipping.jar 
+mv target/shipping-1.0.jar shipping.jar &>>$LOGS_FILE
 VALIDATE $? "Installing dependency pakages"
 
 cp $SOURCE_DIR/shipping.service /etc/systemd/system/shipping.service &>>$LOGS_FILE
