@@ -25,7 +25,7 @@ CHECK_ROOT
 mkdir -p /var/log/roboshop
 
 dnf install nodejs -y &>>$LOGS_FILE
-VALIDATE S? "Installing Nodejs"
+VALIDATE $? "Installing Nodejs"
 
 id roboshop &>>$LOGS_FILE
 if [ $? -ne 0 ]; then
